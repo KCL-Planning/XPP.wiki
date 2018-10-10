@@ -5,7 +5,7 @@
 Discussion on Plan-Property Dependencies 1 and 2.
 
 ### What is a plan property?
-- Plan property: polytime-computable Boolean fn of task Pi and action sequence vec_a
+- Plan property: polytime-computable Boolean fn of task Pi and applicable action sequence vec_a
 
 ### What is a plan-property dependency?
 - Basic dependency: p entails q if, for every applicable action sequence vec_a, if p(veca)=true then q(veca)=true, We say in this case that the basic dependency "p entails q" is valid in Pi.
