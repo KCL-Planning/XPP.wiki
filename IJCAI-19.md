@@ -5,36 +5,43 @@
 Discussion on Plan-Property Dependencies 1 and 2.
 
 ### What is a plan property?
-A function that takes as input an action sequence and a task and outputs a Boolean value. It is computable in polyomial time with respect to the input.
+- Plan property: polytime-computable Boolean fn of task Pi and action sequence vec_a
 
-### What is a dependency?
-- Between two properties, p and q, an atomic dependency is an entailment: p implies q.
-- More complex dependencies might comprise arbitrary Boolean formulae of plan properties.
+### What is a plan-property dependency?
+- Basic dependency: p entails q if, for every applicable action sequence vec_a, if p(veca)=true then q(veca)=true, We say in this case that the basic dependency "p entails q" is valid in Pi.
+- (Complex/general) dependency: propositional formula phi over plan properties. phi holds if, for every applicable action sequence vec_a, phi evaluates to true on vec_a. We say in this case that phi is valid in Pi. Basic dependencies are the special case "p ==> q". Motivation: this could be inside a single new plan prop. However, plan props are black boxes to the framework; in the exploration of composed dependencies, i.e. when solving the explanation problem specified below, the explanation facility will establish the interesting combinations across these blackboxes.
 
-### Composed plan properties.
-While particular Boolean formulae of atomic plan properties can be encapsulated as a single plan property, from the algorithmic point of view it will best be treated as atomic properties.
-
-- Plan property: polytime Boolean fn of task and action sequence vec_a
-- Atomic dependency: for every vec_a if p is true then q is true
-- Composed dependency: propositional formula over plan props. Motivation: this could be inside a single new plan prop. However, plan props are black boxes to the framework; in the exploration of composed dependencies, the explanation facility will establish the interesting combinations across these boxes
-
-**Motivate framework with examples, from proposal + extended/elaborated**
-
-Dependency phi holds if, for all action sequences, phi evaluates to true.
-
-Entailment over two dependencies phi and psi: phi entails psi if, for every action sequence, if phi evaluates to true then so does psi
-
-computational problems that we solve:
-1. atomic: find all pairwise deendencies e graph whiose nodes are properties and whose edges are atomic dependencies
-2. general: find all strongest dependencies: the root nodes in the DAG over equivalence classes of dependencies
+Entailment over two dependencies phi and psi: phi entails psi if, for every action sequence, if phi evaluates to true then so does psi. Note that this is equivalent to validity of the dependency "phi ==> psi".
 
 show that dependencies, and entailment thereover, are more than standard propositional logic: even if a formula is not universally true, iot may be true for all action sequences due to the underlying planning task. In fact this will typically be the case, e.g. in a simple mutex where reaching one fact A excludes reaching another fact B.
+
+### What is the explanation problem?
+- basic: find all pairwise dependencies, ie, compute the graph whose nodes are the properties and whose edges are the basic dependencies
+- general: find all strongest dependencies: the root nodes in the DAG over equivalence classes of dependencies
+
+### Motivation
+
+Needs to be done carefully! All this relates closely to propositional logic, to mutex analysis, to invariants more generally. 
+
+Use trucks/packs with fuel as canonical simple running example; but also more complex ones/beyond, inspired by proposal
+
 
 ## Section Simple Instantiation goal-set conflicts 
 as per draft (Rebecca + Michael)
 
+
 ## Section Compilation into goal-set conflicts
 more general plan props and how they can be compiled into previous.
+
+### compilability:
+
+given task Pi = (V,A,I) and plan property phi. design in polynomial time a task Pi' = (V',A',I') where V subseteq V' and A subseteq A' so that:
+1. for every applicable action sequence veca' in Pi' leading to state s', the A-subsequence veca of veca' is applicable in Pi and leads to a state s that agrees with s' on V;
+2. there is a state var v' in V' \setminus V such that, for every applicable action sequence veca' in Pi' leading to state s', v' is true in s' if and only if veca as per 1. satisfies phi in Pi.
+
+research question: which known compilations can be done in this way? 
+- LTL?
+
 
 ## Section experiments
 on simple instantiation as discussed, on compiled  more general props.
