@@ -54,7 +54,9 @@ research question: which known compilations can be done in this way?
 
 on both simple instantiation (oplan properties are goal facts), and on compiled  more general plan props.
 
-### comparison to baselines/other solvers: can be done relative to solving simpler problems, specifically a) oversubscription planning ie finding a maximum-size solvable goal subset, and/or b) classical planning for a solvable goal set.
+### comparison to baselines/other solvers: 
+
+can be done relative to solving simpler problems, specifically a) oversubscription planning ie finding a maximum-size solvable goal subset, and/or b) classical planning for a solvable goal set.
 
 ### benchmarks:
 
