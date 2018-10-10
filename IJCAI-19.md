@@ -47,7 +47,7 @@ given task Pi = (V,A,I) and plan property phi. design in polynomial time a task 
 
 research question: which known compilations can be done in this way? 
 - LTL?
-- action subsets used in plan? eg is an instance of some action schema used? are actions from two different subset classes (eg using truck1 and using truck2) used?
+- action subsets used in plan? eg is an instance of some action schema used? are actions from two different subset classes (eg using truck1 and using truck2) used? general formulation: propositional logic whose atoms are "plan uses at least one action from A'" where A' subseteq A.
 
 
 ## Section experiments
