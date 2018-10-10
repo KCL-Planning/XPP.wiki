@@ -72,7 +72,7 @@ IPC 2006 planning with temporal goals; make these oversubscribed problems and do
 
 Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
 
-#### action subsets used in plan?
+#### action subsets used in plan:
 
 NoMystery: extension of the above where the new plan property is using only one specific truck (truck1, truck2), or using only a single truck (no matter which one). Another possibility: package1 and package2 should be delivered using the same truck (load/unload package1 on truckX excludes löoad/unload package2 on truckY).
 
