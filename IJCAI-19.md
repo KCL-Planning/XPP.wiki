@@ -50,5 +50,9 @@ research question: which known compilations can be done in this way?
 
 
 ## Section experiments
+
 on simple instantiation as discussed, on compiled  more general props.
+
+comparison in simple instantiation: can be done relative to solving simpler problems, specifically a) oversubscription planning ie finding a maximum-size solvable goal subset, and/or b) classical planning for a solvable goal set.
+
 
