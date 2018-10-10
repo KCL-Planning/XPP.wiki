@@ -21,7 +21,13 @@ show that dependencies, and entailment thereover, are more than standard proposi
 
 ### Motivation
 
-Needs to be done carefully! All this relates closely to propositional logic, to mutex analysis, to invariants more generally. 
+Needs to be done carefully! 
+
+Place our approach and the kinds of explanations it provides relative to the literature (contrastive explanations). Which are the kinds of user questions that we can answer? 
+
+All this relates closely to propositional logic, to mutex analysis, to invariants more generally. 
+
+Relation to model checking ie asking questions about properties of planning task? Joerg thinks it's basically a special case, formulating a relevant analysis and implementing that effectively.
 
 Use trucks/packs with fuel as canonical simple running example; but also more complex ones/beyond, inspired by proposal
 
