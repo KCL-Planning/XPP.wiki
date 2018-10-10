@@ -15,7 +15,7 @@ Entailment over two dependencies phi and psi: phi entails psi if, for every acti
 
 show that dependencies, and entailment thereover, are more than standard propositional logic: even if a formula is not universally true, iot may be true for all action sequences due to the underlying planning task. In fact this will typically be the case, e.g. in a simple mutex where reaching one fact A excludes reaching another fact B.
 
-### What is the explanation problem?
+### What is the explanation problem that we tackle here?
 - basic: find all pairwise dependencies, ie, compute the graph whose nodes are the properties and whose edges are the basic dependencies
 - general: find all strongest dependencies: the root nodes in the DAG over equivalence classes of dependencies
 
