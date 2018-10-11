@@ -46,8 +46,10 @@ given task Pi = (V,A,I) and plan property phi. design in polynomial time a task 
 2. there is a state var v' in V' \setminus V such that, for every applicable action sequence veca' in Pi' leading to state s', v' is true in s' if and only if veca as per 1. satisfies phi in Pi.
 
 research question: which known compilations can be done in this way? 
-- LTL over state variables: presumably only safety properties ie representable by finite automaton; is there a syntactic characterization of that fragment? Compilation into PDDL-style planning prior work Edelkamp (for MIPS IPC 2006), McIlraith (a few papers after 2005/6); presumably the comöilations there can be used as-is, with adaptations to fit the single-state-var v' setup we need here. Inductive definition of compilations? Given previous compilations Pi_phi and Pi_psi for subformulas phi and psi, define the compilation for a combination of phi and psi? Properties 1. and 2. above should be preserved transitively, need to check.
-- action subsets used in plan? eg is an instance of some action schema used? are actions from two different subset classes (eg using truck1 and using truck2) used? general formulation: propositional logic whose atoms are "plan uses at least one action from A'" where A' subseteq A. Compilation: one flag for each A', set by actions from A' in plan; formula checking step at end.
+- **LTL** over state variables: presumably only safety properties ie representable by finite automaton; is there a syntactic characterization of that fragment? Compilation into PDDL-style planning prior work Edelkamp (for MIPS IPC 2006), McIlraith (a few papers after 2005/6); presumably the comöilations there can be used as-is, with adaptations to fit the single-state-var v' setup we need here. Inductive definition of compilations? Given previous compilations Pi_phi and Pi_psi for subformulas phi and psi, define the compilation for a combination of phi and psi? Properties 1. and 2. above should be preserved transitively, need to check.
+- **action subsets** used in plan? eg is an instance of some action schema used? are actions from two different subset classes (eg using truck1 and using truck2) used? general formulation: propositional logic whose atoms are "plan uses at least one action from A'" where A' subseteq A. Compilation: one flag for each A', set by actions from A' in plan; formula checking step at end.
+Strictly dominated by LTL, counting or ordering can not be expressed using action subsets. 
+The atom  "plan uses at least one action from A'"  you can encode as (<> a_0 or .... or <> a_n) with a_i in A'. 
 
 
 ## Section experiments
@@ -66,12 +68,6 @@ RCP (resource-constrained planning) domains from Marcel's previous work: NoMyste
 
 Ideally, we should actually do something with existing oversubscription planning benchmarks. Carmel and Mirkis generated ones in their work (http://iew3.technion.ac.il/~dcarmel/Papers/Sources/ecai14b.pdf), from IPC benchmarks, by restricting plan cost to 25%, 50%, 75%, and 100% of optimal plan cost for all goals. Emulate this, for unit action costs, in a way that makes our current technology applicable. Question: what about the nogood learning here? does the search just prune against the g function? or do we represent a discrete g function through a discrete state variable treating it like a resource?
 
-#### LTL plan properties:
-
-IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks?
-
-Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
-
 #### action subsets used in plan:
 
 NoMystery: extension of the above where the new plan property is using only one specific truck (truck1, truck2), or using only a single truck (no matter which one). Another possibility: package1 and package2 should be delivered using the same truck (load/unload package1 on truckX excludes löoad/unload package2 on truckY).
@@ -79,6 +75,14 @@ NoMystery: extension of the above where the new plan property is using only one 
 Similar in TPP, Rovers; so far as there is >1 vehicle. Maybe variants with just one central fuel/energy store so we don't get into the pareto-optimality issue? Also an idea is to restrict to particular scalable instance family where the optimal amount of fuel/energy is known by construction; could be much easier to write generators for this. 
 
 Plan property of the form "plan uses an action from B and does not use an action from A" (because user is asking "why does the plan include an action from A rather than one from  B?"): eg Logistics why is packageX transported with truckA not with truckB? why image with RoverA not RoverB? 
+
+#### LTL plan properties:
+
+IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks?
+
+Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
+
+
 
 
 
