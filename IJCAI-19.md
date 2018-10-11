@@ -50,6 +50,7 @@ research question: which known compilations can be done in this way?
 - **action subsets** used in plan: eg is an instance of some action schema used? are actions from two different subset classes (eg using truck1 and using truck2) used? general formulation: propositional logic whose atoms are "plan uses at least one action from A_i" where A_i subseteq A. Compilation: one flag for each A_i, set by actions from A_i in plan; formula checking step at end.
 Strictly dominated by LTL, counting or ordering can not be expressed using action subsets. 
 The atom  "plan uses at least one action from A'"  you can encode as (<> a_0 or .... or <> a_n) with a_i in A'. 
+in experiments, only consider sub-clkasses of LTL anyhow; action subsets could be one of them; action reordering another; to be decided whether to implement the full compilation in front of the FD search phase, or only simpler/effective compilations for our special cases of interest.
 
 
 ## Section experiments
