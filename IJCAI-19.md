@@ -59,7 +59,7 @@ on both simple instantiation (oplan properties are goal facts), and on compiled 
 
 ### comparison to baselines/other solvers: 
 
-can be done relative to solving simpler problems, specifically a) oversubscription planning ie finding a maximum-size solvable goal subset, and/or b) classical planning for a solvable goal set.
+should be done relative to solving simpler problems, specifically a) oversubscription planning ie finding a maximum-size solvable goal subset, and/or b) classical planning for a solvable goal set.
 
 ### benchmarks:
 
