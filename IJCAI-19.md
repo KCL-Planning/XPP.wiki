@@ -79,7 +79,7 @@ Plan property of the form "plan uses an action from B and does not use an action
 
 #### LTL plan properties:
 
-IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks?
+IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks? IPC'06 TPP and Storage have non-temporal non-metric versions with trajectory constraints. In case all these constraints are satisfiable together, make oversubscribed by same method as in IPC ie impose bound on permitted plan cost.
 
 Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
 
