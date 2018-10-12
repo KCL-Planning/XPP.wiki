@@ -69,6 +69,8 @@ RCP (resource-constrained planning) domains from Marcel's previous work: NoMyste
 
 Ideally, we should actually do something with existing oversubscription planning benchmarks. Carmel and Mirkis generated ones in their work (http://iew3.technion.ac.il/~dcarmel/Papers/Sources/ecai14b.pdf), from IPC benchmarks, by restricting plan cost to 25%, 50%, 75%, and 100% of optimal plan cost for all goals. Emulate this, for unit action costs, in a way that makes our current technology applicable. Question: what about the nogood learning here? does the search just prune against the g function? or do we represent a discrete g function through a discrete state variable treating it like a resource?
 
+===> Should use all RCP benchmarks; and as many IPC benchmarks as feasible, preferring the ones from more recent IPCs (probably/possibly sklipping the ones with conditiona effects).
+
 #### action subsets used in plan:
 
 NoMystery: extension of the above where the new plan property is using only one specific truck (truck1, truck2), or using only a single truck (no matter which one). Another possibility: package1 and package2 should be delivered using the same truck (load/unload package1 on truckX excludes löoad/unload package2 on truckY).
@@ -77,11 +79,15 @@ Similar in TPP, Rovers; so far as there is >1 vehicle. Maybe variants with just 
 
 Plan property of the form "plan uses an action from B and does not use an action from A" (because user is asking "why does the plan include an action from A rather than one from  B?"): eg Logistics why is packageX transported with truckA not with truckB? why image with RoverA not RoverB? 
 
+===> Use the RCP benchmarks for this, extended with this kind of property.
+
 #### LTL plan properties:
 
-IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks? IPC'06 TPP and Storage have non-temporal non-metric versions with trajectory constraints. In case all these constraints are satisfiable together, make oversubscribed by same method as in IPC ie impose bound on permitted plan cost. ==> TODO: read PDDL3 JAIR paper for terminology/variants; check which benchmarks we can use.
+IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks? IPC'06 TPP Storage and Rovers have non-temporal non-metric versions with trajectory constraints. In case all these constraints are satisfiable together, make oversubscribed by same method as in IPC ie impose bound on permitted plan cost. ==> TODO: read PDDL3 JAIR paper for terminology/variants; check which benchmarks we can use.
 
 Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
+
+===> Use IPC'06 TPP Storage and Rovers, probably in oversubscribed version
 
 
 
