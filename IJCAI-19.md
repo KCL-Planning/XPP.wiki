@@ -85,6 +85,11 @@ Plan property of the form "plan uses an action from B and does not use an action
 
 IPC 2006 planning with temporal goals; make these oversubscribed problems and do the same as above. does this work with those benchmarks? IPC'06 TPP Storage and Rovers have non-temporal non-metric versions with trajectory constraints. In case all these constraints are satisfiable together, make oversubscribed by same method as in IPC ie impose bound on permitted plan cost. ==> TODO: read PDDL3 JAIR paper for terminology/variants; check which benchmarks we can use.
 
+**PDDL3** preferences do not support nested modal operators, but additionally to the operators `always` and `sometime`
+there exist the operators: `within t \phi \psi`, `at_end \phi \psi`, `at_most_once \phi`, `sometime_after \phi \psi`, `sometime_before \phi \psi` and `always_within t \phi \psi`. The operators are over first order formulae involving state predicates.
+
+The FD parser does not support PDDL3. 
+
 Temporal ordering over actions: plan uses A before B etc, easily expressed by/compiled into LTL over state variables. eg Logistics: why are you delivering packageA before packageB?
 
 ===> Use IPC'06 TPP Storage and Rovers, probably in oversubscribed version
