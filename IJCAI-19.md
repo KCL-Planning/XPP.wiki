@@ -56,7 +56,6 @@ Strictly dominated by LTL, counting or ordering can not be expressed using actio
 The atom  "plan uses at least one action from A'"  you can encode as (<> a_0 or .... or <> a_n) with a_i in A'. 
 in experiments, only consider sub-classes of LTL anyhow; action subsets could be one of them; action reordering another; to be decided whether to implement the full compilation in front of the FD search phase, or only simpler/effective compilations for our special cases of interest.
 
-
 ## Section experiments
 
 on both simple instantiation (oplan properties are goal facts), and on compiled  more general plan props.
